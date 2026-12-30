@@ -19,7 +19,7 @@ In **Apps**, search for **pakled-beta** and click **Install**. For a manual inst
 )
 ```
 
-Enter four existing directories. Use small test folders for Movies and Television. Use separate directories for App data and Staging with write access for UID 99 and GID 100. Keep the media mounts read-only. Set **Web UI port** to an available port. The default is 8787.
+Use small test folders for Movies and Television and keep those mounts read-only. **App data** defaults to `/mnt/user/appdata/pakled-beta`. Choose a separate Staging directory and make sure both App data and Staging are writable by UID 99 and GID 100. Set **Web UI port** to an available port. The default is 8787.
 
 After applying, choose **WebUI** from the container menu or open `http://YOUR_UNRAID_HOST:8787/` in your browser. Start with **Settings → Setup check**. The beta has no login. Use it on a trusted network and keep the port off the internet.
 
