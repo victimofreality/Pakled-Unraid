@@ -9,8 +9,10 @@
   <Shell>sh</Shell>
   <Privileged>false</Privileged>
   <Category>MediaApp:Video</Category>
-  <Overview>Pakled beta compares encoder quality and creates verified staged video encodes. The Web UI uses an SSH tunnel. Use separate app data and staging directories and start with a small test library.</Overview>
-  <ExtraParams>--user=99:100 --read-only --tmpfs /tmp:size=128m --publish=127.0.0.1:8787:8000</ExtraParams>
+  <Overview>Pakled beta compares encoder quality and creates verified staged video encodes. The Web UI has no login. Use it on a trusted network with separate app data and staging directories.</Overview>
+  <WebUI>http://[IP]:[PORT:8000]/</WebUI>
+  <ExtraParams>--user=99:100 --read-only --tmpfs /tmp:size=128m</ExtraParams>
+  <Config Name="Web UI port" Target="8000" Default="8787" Mode="tcp" Description="Host port for the unauthenticated Web UI. Use on a trusted network." Type="Port" Display="always" Required="true" Mask="false">8787</Config>
   <Config Name="Movies" Target="/movies" Mode="ro" Description="Existing movie test directory" Type="Path" Display="always" Required="true" Mask="false"/>
   <Config Name="Television" Target="/tv" Mode="ro" Description="Existing TV test directory. An empty directory is fine." Type="Path" Display="always" Required="true" Mask="false"/>
   <Config Name="App data" Target="/data" Mode="rw" Description="Separate beta app data directory writable by UID 99 and GID 100" Type="Path" Display="always" Required="true" Mask="false"/>
