@@ -35,4 +35,16 @@ Software encoding works without passing a GPU through. To use Intel QSV, add the
 
 The [beta release](https://github.com/victimofreality/Pakled-Unraid/releases/tag/unraid-0.3.1-dev.3-4b541d6) contains the reviewed image reference, source archives, third-party notices and SHA-256 checksums.
 
+Verify the Linux amd64 image by pulling its registry digest.
+
+```sh
+(
+  set -eu
+  image=ghcr.io/victimofreality/pakled@sha256:d85d34f3f22ead2ae2ecf98a945d9d5eb24c5b3d6296cf14daa2e3ca98739495
+  docker pull --platform linux/amd64 "$image"
+  test "$(docker image inspect --format '{{.Id}}' "$image")" = \
+    sha256:87535699fbc8a6dd2d6c8ebf142be7f613161a4b18c4a58f19788d6fda506c38
+)
+```
+
 For beta feedback, include your Unraid version, GPU, encoder and setup-check outcome. Remove usernames, media paths and service addresses before posting. [Report an issue](https://github.com/victimofreality/Pakled-Unraid/issues)
