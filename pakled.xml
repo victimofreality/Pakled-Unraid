@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Container version="2">
+  <Name>pakled-beta</Name>
+  <Repository>ghcr.io/victimofreality/pakled:0.3.1-dev.3-4b541d6</Repository>
+  <Registry>https://github.com/users/victimofreality/packages/container/package/pakled</Registry>
+  <Project>https://github.com/victimofreality/Pakled-Unraid</Project>
+  <Support>https://github.com/victimofreality/Pakled-Unraid/issues</Support>
+  <Network>bridge</Network>
+  <Shell>sh</Shell>
+  <Privileged>false</Privileged>
+  <Category>MediaApp:Video</Category>
+  <Overview>Pakled beta compares encoder quality and creates verified staged video encodes. The Web UI uses an SSH tunnel. Use separate app data and staging directories and start with a small test library.</Overview>
+  <ExtraParams>--user=99:100 --read-only --tmpfs /tmp:size=128m --publish=127.0.0.1:8787:8000</ExtraParams>
+  <Config Name="Movies" Target="/movies" Mode="ro" Description="Existing movie test directory" Type="Path" Display="always" Required="true" Mask="false"/>
+  <Config Name="Television" Target="/tv" Mode="ro" Description="Existing TV test directory. An empty directory is fine." Type="Path" Display="always" Required="true" Mask="false"/>
+  <Config Name="App data" Target="/data" Mode="rw" Description="Separate beta app data directory writable by UID 99 and GID 100" Type="Path" Display="always" Required="true" Mask="false"/>
+  <Config Name="Staging" Target="/output" Mode="rw" Description="Separate output directory writable by UID 99 and GID 100" Type="Path" Display="always" Required="true" Mask="false"/>
+  <Config Name="Libraries" Target="LIBRARIES" Default="{&quot;Movies&quot;:&quot;/movies&quot;,&quot;Television&quot;:&quot;/tv&quot;}" Mode="" Description="Map library names to container paths" Type="Variable" Display="advanced" Required="true" Mask="false">{"Movies":"/movies","Television":"/tv"}</Config>
+</Container>
