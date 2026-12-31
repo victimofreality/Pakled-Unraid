@@ -19,9 +19,11 @@ In **Apps**, search for **pakled-beta** and click **Install**. For a manual inst
 )
 ```
 
-Use small test folders for Movies and Television and keep those mounts read-only. **App data** defaults to `/mnt/user/appdata/pakled-beta`. Choose a separate Staging directory and make sure both App data and Staging are writable by UID 99 and GID 100. Set **Web UI port** to an available port. The default is 8787.
+Use small test folders for Movies and Television and keep those mounts read-only. **App data** defaults to `/mnt/user/appdata/pakled-beta`. Choose a separate Staging directory and make sure both App data and Staging are writable by UID 99 and GID 100. Set **Web UI port** to an available port. The default is 8788.
 
-After applying, choose **WebUI** from the container menu or open `http://YOUR_UNRAID_HOST:8787/` in your browser. Start with **Settings → Setup check**. The beta has no login. Use it on a trusted network and keep the port off the internet.
+Leave the full App data path in place so Unraid can create the beta folder during installation. If you change the path, point it at a dedicated directory. Pakled writes directly into the directory you map.
+
+After applying, choose **WebUI** from the container menu or open `http://YOUR_UNRAID_HOST:8788/` in your browser. Start with **Settings → Setup check**. The beta has no login. Use it on a trusted network and keep the port off the internet.
 
 Software encoding works without passing a GPU through. To use Intel QSV, add the intended render device in DockerMan and add `--group-add GID` in Extra Parameters, replacing `GID` with the numeric group from `stat -c %g /dev/dri/renderD128` for the device you selected. Run the generated hardware test in Setup check before queuing an encode. NVIDIA NVENC remains in pilot testing.
 
