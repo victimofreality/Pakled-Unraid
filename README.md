@@ -25,7 +25,11 @@ Leave the full App data path in place so Unraid can create the beta folder durin
 
 After applying, choose **WebUI** from the container menu or open `http://YOUR_UNRAID_HOST:8788/` in your browser. Start with **Settings → Setup check**. The beta has no login. Use it on a trusted network and keep the port off the internet.
 
-Software encoding works without passing a GPU through. To use Intel QSV, add the intended render device in DockerMan and add `--group-add GID` in Extra Parameters, replacing `GID` with the numeric group from `stat -c %g /dev/dri/renderD128` for the device you selected. Run the generated hardware test in Setup check before queuing an encode. NVIDIA NVENC remains in pilot testing.
+Choose **Intel QSV beta** at install for Intel hardware encoding. It passes through `/dev/dri/renderD128` and grants access to group 18 by default. If your Intel GPU uses a different render node, put that path in both **Intel render device** and **QSV device path**. If the device uses a different group, check the numeric GID with `stat -c %g /dev/dri/renderD128` (substitute your device path) and replace `--group-add=18` under **Advanced View → Extra Parameters**. Run the generated HEVC QSV test in **Settings → Setup check** before queuing an encode.
+
+Choose **NVIDIA NVENC beta** after installing the [Unraid Nvidia-Driver plugin](https://forums.unraid.net/topic/98978-plugin-nvidia-driver/). Copy the card's UUID from **Settings → Nvidia Driver** into **NVIDIA GPU UUID** on the install form. Run the generated HEVC NVENC test in **Settings → Setup check**. NVENC remains in pilot testing.
+
+Choose **Standard beta** for software encoding without GPU passthrough. AMD AMF encoding is planned. For a side-by-side install, choose a different container name, Web UI port, app data directory and staging directory.
 
 ## Releases and support
 
