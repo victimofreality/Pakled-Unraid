@@ -33,17 +33,17 @@ Choose **Standard beta** for software encoding without GPU passthrough. AMD AMF 
 
 ## Releases and support
 
-The [beta release](https://github.com/victimofreality/Pakled-Unraid/releases/tag/unraid-0.3.1-dev.3-4b541d6) contains the reviewed image reference, source archives, third-party notices and SHA-256 checksums.
+The [beta release](https://github.com/victimofreality/Pakled-Unraid/releases/tag/unraid-0.3.1-dev.4) contains the reviewed image reference, source archives, third-party notices and SHA-256 checksums.
 
 Verify the Linux amd64 image by pulling its registry digest.
 
 ```sh
 (
   set -eu
-  image=ghcr.io/victimofreality/pakled@sha256:d85d34f3f22ead2ae2ecf98a945d9d5eb24c5b3d6296cf14daa2e3ca98739495
+  image=ghcr.io/victimofreality/pakled@sha256:429240397e7bbcd6d8a15a59c3a422323fc6bd525737bbf41fc042610046b12e
   docker pull --platform linux/amd64 "$image"
   test "$(docker image inspect --format '{{.Id}}' "$image")" = \
-    sha256:87535699fbc8a6dd2d6c8ebf142be7f613161a4b18c4a58f19788d6fda506c38
+    sha256:91c1a654d2f3879ead83143003bfd3e64d541fecb32253f9a11677a23745f8cd
 )
 ```
 

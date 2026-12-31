@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <Container version="2">
   <Name>pakled-beta</Name>
-  <Repository>ghcr.io/victimofreality/pakled:0.3.1-dev.3-4b541d6</Repository>
+  <Repository>ghcr.io/victimofreality/pakled:0.3.1-dev.4</Repository>
   <Registry>https://github.com/users/victimofreality/packages/container/package/pakled</Registry>
   <Project>https://github.com/victimofreality/Pakled-Unraid</Project>
   <Support>https://github.com/victimofreality/Pakled-Unraid/issues</Support>
@@ -22,7 +22,7 @@
   <Branch>
     <Tag>intel-qsv</Tag>
     <TagDescription>Intel QSV beta (requires an Intel render device)</TagDescription>
-    <Repository>ghcr.io/victimofreality/pakled:0.3.1-dev.3-4b541d6</Repository>
+    <Repository>ghcr.io/victimofreality/pakled:0.3.1-dev.4</Repository>
     <ExtraParams>--user=99:100 --read-only --tmpfs /tmp:size=128m --group-add=18</ExtraParams>
     <Config Name="Web UI port" Target="8000" Default="8788" Mode="tcp" Description="Host port for the unauthenticated Web UI. Use on a trusted network." Type="Port" Display="always" Required="true" Mask="false">8788</Config>
     <Config Name="Movies" Target="/movies" Mode="ro" Description="Existing movie test directory" Type="Path" Display="always" Required="true" Mask="false"/>
@@ -36,7 +36,7 @@
   <Branch>
     <Tag>nvidia-nvenc</Tag>
     <TagDescription>NVIDIA NVENC beta (requires the Unraid Nvidia-Driver plugin)</TagDescription>
-    <Repository>ghcr.io/victimofreality/pakled:0.3.1-dev.3-4b541d6</Repository>
+    <Repository>ghcr.io/victimofreality/pakled:0.3.1-dev.4</Repository>
     <ExtraParams>--user=99:100 --read-only --tmpfs /tmp:size=128m --runtime=nvidia</ExtraParams>
     <Config Name="Web UI port" Target="8000" Default="8788" Mode="tcp" Description="Host port for the unauthenticated Web UI. Use on a trusted network." Type="Port" Display="always" Required="true" Mask="false">8788</Config>
     <Config Name="Movies" Target="/movies" Mode="ro" Description="Existing movie test directory" Type="Path" Display="always" Required="true" Mask="false"/>
